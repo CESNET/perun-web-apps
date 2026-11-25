@@ -128,6 +128,7 @@ export * from './inputFormItemData';
 export * from './inputFormItemsData';
 export * from './inputGetAllResourcesByResourceTag';
 export * from './inputGetFacilities';
+export * from './inputGetIdentityByConsolidatorToken';
 export * from './inputGetInvitationsPage';
 export * from './inputGetMatchResources';
 export * from './inputGetMembersByUserAttributes';
