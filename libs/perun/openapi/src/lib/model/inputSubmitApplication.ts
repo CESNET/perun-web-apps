@@ -7,17 +7,44 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { ApplicationFormItemData } from './applicationFormItemData';
-import { Application } from './application';
 
 /**
  * input to submitApplication
  */
 export interface InputSubmitApplication {
-  app: Application;
-  data: Array<ApplicationFormItemData>;
+  /**
+   * id of the Vo
+   */
+  voId: number;
+  /**
+   * id of the Group, for group applications
+   */
+  groupId?: number | null;
+  /**
+   * type of the application
+   */
+  appType: InputSubmitApplication.AppTypeEnum;
+  /**
+   * data for form items keyed by form item id
+   */
+  data: { [key: string]: string };
+  /**
+   * URL to redirect the user to after submission
+   */
+  redirectUrl?: string | null;
+  /**
+   * External parameters keyed by parameter name
+   */
+  externalParams?: { [key: string]: Array<string> };
   /**
    * uuid token of invitation if application is pre-approved
    */
-  invitationToken?: string | null;
+  token?: string | null;
+}
+export namespace InputSubmitApplication {
+  export const AppTypeEnum = {
+    INITIAL: 'INITIAL',
+    EXTENSION: 'EXTENSION',
+  } as const;
+  export type AppTypeEnum = (typeof AppTypeEnum)[keyof typeof AppTypeEnum];
 }

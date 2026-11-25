@@ -161,6 +161,7 @@ model/inputFormItemData.ts
 model/inputFormItemsData.ts
 model/inputGetAllResourcesByResourceTag.ts
 model/inputGetFacilities.ts
+model/inputGetIdentityByConsolidatorToken.ts
 model/inputGetInvitationsPage.ts
 model/inputGetMatchResources.ts
 model/inputGetMembersByUserAttributes.ts
