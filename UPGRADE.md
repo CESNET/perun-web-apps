@@ -1,5 +1,12 @@
 Upgrade notes
 
+## [20.17.0](https://gitlab.ics.muni.cz/perun/perun-idm/perun-web-apps/compare/v20.16.0...v20.17.0) (2026-11-26)
+
+
+### Features
+
+* openapi update ([d9bc72d](https://gitlab.ics.muni.cz/perun/perun-idm/perun-web-apps/commit/d9bc72d7ab32dc8dbd749e1e5206a5c3cac8c83e))
+
 ## [20.16.0](https://gitlab.ics.muni.cz/perun/perun-idm/perun-web-apps/compare/v20.15.0...v20.16.0) (2026-11-11)
 
 
