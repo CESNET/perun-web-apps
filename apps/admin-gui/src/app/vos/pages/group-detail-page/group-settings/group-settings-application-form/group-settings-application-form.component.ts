@@ -235,10 +235,7 @@ export class GroupSettingsApplicationFormComponent implements OnInit {
         'applicationForm',
         'preview',
       ],
-      {
-        queryParams: { applicationFormItems: JSON.stringify(this.applicationFormItems) },
-        queryParamsHandling: 'merge',
-      },
+      { queryParamsHandling: 'merge' },
     );
   }
 

@@ -8,9 +8,16 @@ import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
 import { Component, HostBinding, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ApplicationFormItem } from '@perun-web-apps/perun/openapi';
+import { ApplicationFormItem, RegistrarManagerService } from '@perun-web-apps/perun/openapi';
+import {
+  FormsService,
+  ItemWithDefinitionDTO,
+  Option,
+} from '@perun-web-apps/perun/registrar-openapi';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
-import { StoreService } from '@perun-web-apps/perun/services';
+import { EntityStorageService, StoreService } from '@perun-web-apps/perun/services';
 import {
   AttributeValueListComponent,
   AttributeValueMapComponent,
@@ -52,15 +59,22 @@ export class ApplicationFormPreviewComponent implements OnInit {
     protected route: ActivatedRoute,
     private translate: TranslateService,
     private store: StoreService,
+    private registrarManager: RegistrarManagerService,
+    private formsService: FormsService,
+    private entityStorageService: EntityStorageService,
   ) {}
 
   ngOnInit(): void {
     this.languages = this.store.getProperty('supported_languages');
     this.route.queryParamMap.subscribe((params) => {
-      this.applicationFormItems = JSON.parse(
-        params.get('applicationFormItems'),
-      ) as ApplicationFormItem[];
-      this.loading = false;
+      this.loading = true;
+      this.loadItems(params.get('formId')).subscribe({
+        next: (items) => {
+          this.applicationFormItems = items;
+          this.loading = false;
+        },
+        error: () => (this.loading = false),
+      });
     });
   }
 
@@ -194,5 +208,59 @@ export class ApplicationFormPreviewComponent implements OnInit {
       return applicationFormItem.i18n[this.currentLanguage].help;
     }
     return '';
+  }
+
+  private loadItems(formId: string | null): Observable<ApplicationFormItem[]> {
+    if (formId) {
+      return this.formsService
+        .getEnrichedItems(formId)
+        .pipe(map((items) => this.toLegacyPreviewItems(items)));
+    }
+    const entity = this.entityStorageService.getEntity();
+    return entity.beanName === 'Vo'
+      ? this.registrarManager.getFormItemsForVo(entity.id)
+      : this.registrarManager.getFormItemsForGroup(entity.id);
+  }
+
+  /**
+   * The preview renders the legacy ApplicationFormItem shape (with legacy item type names),
+   * so new Registrar items are mapped onto it.
+   */
+  private toLegacyPreviewItems(items: ItemWithDefinitionDTO[]): ApplicationFormItem[] {
+    const legacyTypes: Record<string, string> = {
+      EMBEDDED_GROUPS: 'EMBEDDED_GROUP_APPLICATION',
+      SELECTION_CUSTOM: 'COMBOBOX',
+      LOGIN: 'USERNAME',
+      VERIFIED_EMAIL: 'VALIDATED_EMAIL',
+    };
+    return items.map((item) => {
+      const definition = item.itemDefinition;
+      const options =
+        (definition as unknown as { configuration?: { options?: Option[] } }).configuration
+          ?.options ?? [];
+      const i18n: { [key: string]: { label?: string; help?: string; options?: string } } = {};
+      for (const lang of Object.keys(definition.texts ?? {})) {
+        i18n[lang] = {
+          label: definition.texts[lang]?.label,
+          help: definition.texts[lang]?.help,
+          options: options
+            .map((option) => `${option.value}#${option.labels?.[lang] ?? ''}`)
+            .join('|'),
+        };
+      }
+      return {
+        id: item.formItemDTO.id as unknown as number,
+        shortname: item.formItemDTO.name,
+        type: (legacyTypes[definition.type] ?? definition.type) as ApplicationFormItem['type'],
+        required: definition.required,
+        applicationTypes: definition.flowIds as ApplicationFormItem['applicationTypes'],
+        hidden: definition.hidden as ApplicationFormItem['hidden'],
+        disabled: definition.disabled as ApplicationFormItem['disabled'],
+        hiddenDependencyItemId: null,
+        disabledDependencyItemId: null,
+        forDelete: false,
+        i18n,
+      } as ApplicationFormItem;
+    });
   }
 }
