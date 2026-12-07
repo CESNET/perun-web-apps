@@ -136,12 +136,25 @@ export class BugReportDialogComponent implements OnInit {
     );
 
     if (this.data.error.payload) {
-      let re = /"password":".+?"/;
-      let payload = JSON.stringify(this.data.error.payload);
-      payload = payload.replace(re, '"password":"####"');
-      re = /"newPassword":".+?"/;
-      payload = payload.replace(re, '"newPassword":"####"');
-      text = text.concat('Payload:\n' + payload + '\n\n');
+      const sensitiveKeyRe = /password|token|credential|secret/i;
+      const sanitize = (obj: unknown): unknown => {
+        if (Array.isArray(obj)) {
+          return obj.map(sanitize);
+        }
+
+        if (obj && typeof obj === 'object') {
+          const sanitized: Record<string, unknown> = {};
+          for (const [key, value] of Object.entries(obj)) {
+            sanitized[key] =
+              sensitiveKeyRe.test(key) && typeof value !== 'boolean' ? '####' : sanitize(value);
+          }
+          return sanitized;
+        }
+
+        return obj;
+      };
+
+      text = text.concat('Payload:\n', JSON.stringify(sanitize(this.data.error.payload)), '\n\n');
     }
 
     text = text.concat(
