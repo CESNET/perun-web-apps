@@ -80,7 +80,7 @@ To run E2E tests locally:
     cp e2e/instanceConfig.json apps/admin-gui/src/assets/config/instanceConfig.json
     ```
 
-2. Get a [personal access token](https://gitlab.ics.muni.cz/-/profile/personal_access_tokens) with the scope `read_registry`
+2. Get a [personal access token](https://gitlab.ics.muni.cz/-/profile/personal_access_tokens) with the scopes `read_registry` and `read_api`. The `read_api` scope is needed to fetch the `perun-rpc.war` and Postgres schema from GitLab during the image builds (see step 4).
 3. Log in to GitLab registry:
 
     ```sh
@@ -89,16 +89,22 @@ To run E2E tests locally:
     # paste the personal access token
     ```
 
+4. Export the token so the image builds can download files from GitLab (the build-arg is picked up from the environment automatically):
+
+    ```sh
+    export GITLAB_E2E_TOKEN=<your personal access token>
+    ```
+
 #### Repeated steps
 
-4. Start the environment:
+5. Start the environment:
 
     ```sh
     sudo docker compose up -d --build
     sudo docker compose logs -f
     ```
 
-5. Run admin GUI and tests (in a second terminal):
+6. Run admin GUI and tests (in a second terminal):
 
     ```sh
     npm run e2e
@@ -110,7 +116,7 @@ To run E2E tests locally:
     npm run e2e-watch
     ```
 
-6. Stop the environment:
+7. Stop the environment:
 
     ```sh
     sudo docker compose down
