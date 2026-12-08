@@ -176,10 +176,7 @@ export class VoSettingsApplicationFormComponent implements OnInit {
   preview(): void {
     void this.router.navigate(
       ['/organizations', this.vo.id, 'settings', 'applicationForm', 'preview'],
-      {
-        queryParams: { applicationFormItems: JSON.stringify(this.applicationFormItems) },
-        queryParamsHandling: 'merge',
-      },
+      { queryParamsHandling: 'merge' },
     );
   }
 

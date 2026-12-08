@@ -9,7 +9,6 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { getDefaultDialogConfig } from '@perun-web-apps/perun/utils';
 import { RPCError } from '@perun-web-apps/perun/models';
-import { ApplicationFormItem } from '@perun-web-apps/perun/openapi';
 import {
   BulkItemDefinitionUpdateRequest,
   FormSpecificationDTO,
@@ -17,7 +16,6 @@ import {
   ItemDefinitionDTO,
   ItemDefinitionPatchRequest,
   ItemWithDefinitionDTO,
-  Option,
 } from '@perun-web-apps/perun/registrar-openapi';
 import { catchError, forkJoin, Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { AddApplicationFormItemDialogNewRegComponent } from '../dialogs/add-application-form-item-dialog-new-reg/add-application-form-item-dialog-new-reg.component';
@@ -183,7 +181,7 @@ export abstract class ApplicationFormBaseNewRegComponent implements OnInit {
 
   preview(): void {
     void this.router.navigate(this.getPreviewRoute(), {
-      queryParams: { applicationFormItems: JSON.stringify(this.toLegacyPreviewItems()) },
+      queryParams: { formId: this.selectedForm.id },
       queryParamsHandling: 'merge',
     });
   }
@@ -297,48 +295,6 @@ export abstract class ApplicationFormBaseNewRegComponent implements OnInit {
   /** True when this form has an embedded groups (EMBEDDED_GROUPS) item. */
   hasEmbeddedItem(): boolean {
     return this.formItems.some((item) => item.itemDefinition.type === 'EMBEDDED_GROUPS');
-  }
-
-  /**
-   * The preview page renders the legacy ApplicationFormItem shape (with legacy item type names),
-   * so new Registrar items are mapped onto it; the preview stays identical to the old one.
-   */
-  private toLegacyPreviewItems(): ApplicationFormItem[] {
-    const legacyTypes: Record<string, string> = {
-      EMBEDDED_GROUPS: 'EMBEDDED_GROUP_APPLICATION',
-      SELECTION_CUSTOM: 'COMBOBOX',
-      LOGIN: 'USERNAME',
-      VERIFIED_EMAIL: 'VALIDATED_EMAIL',
-    };
-    return this.formItems.map((item) => {
-      const definition = item.itemDefinition;
-      const options =
-        (definition as unknown as { configuration?: { options?: Option[] } }).configuration
-          ?.options ?? [];
-      const i18n: { [key: string]: { label?: string; help?: string; options?: string } } = {};
-      for (const lang of Object.keys(definition.texts ?? {})) {
-        i18n[lang] = {
-          label: definition.texts[lang]?.label,
-          help: definition.texts[lang]?.help,
-          options: options
-            .map((option) => `${option.value}#${option.labels?.[lang] ?? ''}`)
-            .join('|'),
-        };
-      }
-      return {
-        id: item.formItemDTO.id as unknown as number,
-        shortname: item.formItemDTO.name,
-        type: (legacyTypes[definition.type] ?? definition.type) as ApplicationFormItem['type'],
-        required: definition.required,
-        applicationTypes: definition.flowIds as ApplicationFormItem['applicationTypes'],
-        hidden: definition.hidden as ApplicationFormItem['hidden'],
-        disabled: definition.disabled as ApplicationFormItem['disabled'],
-        hiddenDependencyItemId: null,
-        disabledDependencyItemId: null,
-        forDelete: this.toRemoveFormItemIds.includes(item.formItemDTO.id),
-        i18n,
-      } as ApplicationFormItem;
-    });
   }
 
   private processCreationsAndUpdates(): void {

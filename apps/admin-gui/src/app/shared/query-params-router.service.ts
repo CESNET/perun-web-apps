@@ -18,7 +18,7 @@ export class QueryParamsRouterService {
 
       if (location.pathname.endsWith('applicationForm/preview')) {
         paramsHandlingMethod = '';
-        delete queryParams.applicationFormItems;
+        delete queryParams.formId;
       }
 
       void this.router.navigate(url, {

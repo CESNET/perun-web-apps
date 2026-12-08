@@ -11,10 +11,10 @@ export class QueryParamsHandlingDirective extends RouterLink implements OnChange
 
   ngOnChanges(): void {
     // avoid to preserving application preview query params
-    if (this.queryParams && 'applicationFormItems' in this.queryParams) {
+    if (this.queryParams && 'formId' in this.queryParams) {
       this.queryParamsHandling = '';
       const newParams = Object.assign({}, this.queryParams);
-      delete newParams.applicationFormItems;
+      delete newParams.formId;
       this.queryParams = newParams;
     }
   }

@@ -85,10 +85,14 @@
       </button>
     }
 
-    <button (click)="preview()" mat-stroked-button>
-      <i class="material-icons">search</i>
-      {{'VO_DETAIL.SETTINGS.APPLICATION_FORM.PREVIEW_BUTTON' | translate}}
-    </button>
+    <span
+      matTooltip="{{'VO_DETAIL.SETTINGS.APPLICATION_FORM.PREVIEW_DISABLED' | translate}}"
+      [matTooltipDisabled]="!itemsChanged">
+      <button (click)="preview()" [disabled]="itemsChanged" mat-stroked-button>
+        <i class="material-icons">search</i>
+        {{'VO_DETAIL.SETTINGS.APPLICATION_FORM.PREVIEW_BUTTON' | translate}}
+      </button>
+    </span>
 
     <!--    <button-->
     <!--      *ngIf="editAuth"-->
