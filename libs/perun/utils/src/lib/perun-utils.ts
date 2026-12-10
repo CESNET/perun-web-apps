@@ -779,25 +779,43 @@ export function downloadData<T>(
 ): void {
   switch (format) {
     case 'csv': {
-      const replacer = customReplacer
-        ? customReplacer
-        : (key, value): string => (value === null ? '' : (value as string));
+      const csvCell = (value: unknown, fieldName?: string): string => {
+        let text: string;
+        if (value == null) {
+          text = '';
+        } else if (typeof value === 'string') {
+          text = value;
+        } else {
+          text = JSON.stringify(value) ?? '';
+        }
+        const signedNumber = /^[+-](?:\d+(?:[.,]\d+)?|[.,]\d+)(?:[eE][+-]?\d+)?$/u;
+        const phoneNumber = /^\+\d+(?: \d+)*$/u;
+        // CSV quoting does not stop spreadsheets from evaluating formulas, so prefix risky values with an apostrophe
+        if (
+          fieldName !== 'password' &&
+          !signedNumber.test(text) &&
+          !phoneNumber.test(text) &&
+          (/^\s*[=+\-@]/u.test(text) || /^\s*[\t\r\n]/u.test(text))
+        ) {
+          text = "'" + text;
+        }
+        return `"${text.replace(/"/g, '""')}"`;
+      };
 
       const header = Array.from(
         new Set([].concat(...data.map((row) => Object.keys(row)))),
-      ) as (keyof T)[];
-
-      const csv = data.map((row) =>
+      ) as string[];
+      const rows = data.map((row) =>
         header
-          .map((fieldName) =>
-            JSON.stringify(row[fieldName], (key, value) => replacer(fieldName, value)),
-          )
+          .map((fieldName) => {
+            const value: unknown = row[fieldName] as unknown;
+            return csvCell(customReplacer ? customReplacer(fieldName, value) : value, fieldName);
+          })
           .join(','),
       );
-      csv.unshift(header.join(',').split(' ').join('_').split('"').join("''"));
-      const csvArray = csv.join('\r\n');
+      rows.unshift(header.map((fieldName) => csvCell(fieldName.replace(/ /g, '_'))).join(','));
 
-      const blob: Blob = new Blob([csvArray], { type: 'text/csv' });
+      const blob: Blob = new Blob([rows.join('\r\n')], { type: 'text/csv' });
       saveAs(blob, `${filename}.${format}`);
     }
   }
