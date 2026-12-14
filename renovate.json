@@ -6,7 +6,7 @@
 	"automerge": false,
   "packageRules": [
     {
-      "matchAll": true,
+      "matchPackageNames": ["*"],
       "automerge": false
     },
     {
