@@ -1,10 +1,14 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": [
-		"local>perun/renovate-config:app-maintained",
-		":dependencyDashboardApproval"
+		"local>perun/renovate-config:app-maintained"
 	],
+	"automerge": false,
   "packageRules": [
+    {
+      "matchAll": true,
+      "automerge": false
+    },
     {
       "matchPackageNames": [
         "@angular/material",
