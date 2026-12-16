@@ -97,7 +97,9 @@ export class PasswordResetRequestDialogComponent implements OnInit {
 
   private getMailAttributes(): void {
     this.pwdMails.set('user:preferredMail', 'urn:perun:user:attribute-def:def:preferredMail');
-    this.pwdMails.set('member:mail', 'urn:perun:member:attribute-def:def:mail');
+    // todo if we want to support member attributes,
+    //  we have to make sure user has to verify its member attribute mail
+    // this.pwdMails.set('member:mail', 'urn:perun:member:attribute-def:def:mail');
     this.mails = Array.from(this.pwdMails.keys());
     this.selectedMail = 'user:preferredMail';
   }
