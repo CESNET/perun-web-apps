@@ -1,5 +1,13 @@
 Upgrade notes
 
+## [20.17.1](https://gitlab.ics.muni.cz/perun/perun-idm/perun-web-apps/compare/v20.17.0...v20.17.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **admin:** disallow file/ftp protocol URL destinations ([3a42144](https://gitlab.ics.muni.cz/perun/perun-idm/perun-web-apps/commit/3a421443029e59f6b4a26b8f7684603258705adc))
+* bug report obfuscation ([d514633](https://gitlab.ics.muni.cz/perun/perun-idm/perun-web-apps/commit/d51463306c0c7a4a0570cdf621c90a61e5000260))
+
 ## [20.17.0](https://gitlab.ics.muni.cz/perun/perun-idm/perun-web-apps/compare/v20.16.0...v20.17.0) (2026-11-26)
 
 
