@@ -61,7 +61,7 @@
     "file-saver": "2.0.5",
     "material-design-icons-iconfont": "^6.7.0",
     "moment-timezone": "0.5.45",
-    "ngx-mat-select-search": "8.0.2",
+    "ngx-mat-select-search": "8.0.6",
     "ngx-scrollbar": "13.0.3",
     "npm": "11.10.0",
     "pdfmake": "0.2.10",
