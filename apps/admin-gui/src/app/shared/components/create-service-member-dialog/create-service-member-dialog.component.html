@@ -91,11 +91,11 @@
                       <span class="text-muted">#{{member.id}}</span>
                     }
                     <span
-                      [matTooltipDisabled]="assignedMembers.length > 1"
-                      [matTooltip]="'DIALOGS.CREATE_SERVICE_MEMBER.MINIMAL_USERS' | translate">
+                      [matTooltipDisabled]="!isRemoveDisabled(member)"
+                      [matTooltip]="removeTooltipKey(member) | translate">
                       <button
                         (click)="removeUser(member)"
-                        [disabled]="assignedMembers.length === 1"
+                        [disabled]="isRemoveDisabled(member)"
                         class="ms-1"
                         color="warn"
                         matTooltip="{{'DIALOGS.CREATE_SERVICE_MEMBER.REMOVE' | translate}}"

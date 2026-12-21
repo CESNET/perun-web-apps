@@ -2652,6 +2652,7 @@
       "EMAIL_INVALID": "Enter a valid email address",
       "FIELD_EMPTY": "This field cannot be empty",
       "MINIMAL_USERS": "At least 1 user has to be assigned.",
+      "MUST_REMAIN_ASSOCIATED": "You have to remain associated with the account while setting credentials. You can remove yourself later via the service identities page",
       "SET_CREDENTIALS": "Set credentials",
       "PASSWORD_RANDOM": "Set password later",
       "ENTER_PASSWORD": "Set password now",

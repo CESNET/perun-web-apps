@@ -387,6 +387,16 @@ export class CreateServiceMemberDialogComponent implements OnInit, AfterViewInit
     this.assignedMembers = this.assignedMembers.filter((m) => m.id !== member.id);
   }
 
+  isRemoveDisabled(member: RichMember): boolean {
+    return this.assignedMembers.length === 1 || (this.isActor(member) && this.isPasswordSet());
+  }
+
+  removeTooltipKey(member: RichMember): string {
+    return this.isActor(member) && this.isPasswordSet()
+      ? 'DIALOGS.CREATE_SERVICE_MEMBER.MUST_REMAIN_ASSOCIATED'
+      : 'DIALOGS.CREATE_SERVICE_MEMBER.MINIMAL_USERS';
+  }
+
   getStepperNextConditions(): boolean {
     switch (this.stepper.selectedIndex) {
       case 0:
@@ -406,5 +416,13 @@ export class CreateServiceMemberDialogComponent implements OnInit, AfterViewInit
 
   stepperNext(): void {
     this.stepper.next();
+  }
+
+  private isActor(member: RichMember): boolean {
+    return member.user.id === this.store.getPerunPrincipal().user.id;
+  }
+
+  private isPasswordSet(): boolean {
+    return this.secondFormGroup.value.namespaceCtrl !== 'Not selected';
   }
 }
