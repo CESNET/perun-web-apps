@@ -12,7 +12,7 @@
   <name>Perun web apps</name>
 
   <properties>
-    <frontend-plugin.version>1.15.1</frontend-plugin.version>
+    <frontend-plugin.version>1.15.4</frontend-plugin.version>
   </properties>
 
   <build>
