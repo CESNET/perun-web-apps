@@ -71,9 +71,9 @@
     "zone.js": "0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "20.3.13",
-    "@angular-devkit/core": "20.3.13",
-    "@angular-devkit/schematics": "20.3.13",
+    "@angular-devkit/build-angular": "20.3.43",
+    "@angular-devkit/core": "20.3.43",
+    "@angular-devkit/schematics": "20.3.43",
     "@angular-eslint/eslint-plugin": "~20.7.0",
     "@angular-eslint/eslint-plugin-template": "~20.7.0",
     "@angular-eslint/template-parser": "~20.7.0",
@@ -90,7 +90,7 @@
     "@nx/jest": "22.7.10",
     "@nx/workspace": "22.7.10",
     "@openapitools/openapi-generator-cli": "2.12.0",
-    "@schematics/angular": "20.3.13",
+    "@schematics/angular": "20.3.43",
     "@semantic-release/changelog": "6.0.3",
     "@semantic-release/git": "10.0.1",
     "@semantic-release/gitlab": "13.0.3",
