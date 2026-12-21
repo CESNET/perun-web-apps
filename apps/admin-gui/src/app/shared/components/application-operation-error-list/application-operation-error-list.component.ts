@@ -122,7 +122,7 @@ export class ApplicationOperationErrorListComponent implements OnInit {
         return application.user
           ? application.user.lastName
             ? application.user.lastName
-            : application.user.firstName ?? ''
+            : (application.user.firstName ?? '')
           : application.createdBy.slice(
               application.createdBy.lastIndexOf('=') + 1,
               application.createdBy.length,

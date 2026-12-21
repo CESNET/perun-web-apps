@@ -33,39 +33,35 @@
       </div>
     }
     <span class="fw-bold">
-      {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.INVITATION_FOR_GROUP' | translate}} </span
-    >: {{this.group?.name}}
+      {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.INVITATION_FOR_GROUP' | translate}} </span>:
+    {{this.group?.name}}
     <span class="fw-bold">
-      {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.INVITATION_IN_VO' | translate}} </span
-    >: {{this.vo?.name}}
+      {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.INVITATION_IN_VO' | translate}} </span>:
+    {{this.vo?.name}}
     <div>
       <span class="fw-bold">
-        {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.STATUS' | translate}} </span
-      >:
+        {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.STATUS' | translate}} </span>:
       <span>
         {{this.invitation?.status}}
       </span>
     </div>
     <div>
       <span class="fw-bold">
-        {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.LANGUAGE' | translate}} </span
-      >:
+        {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.LANGUAGE' | translate}} </span>:
       <span>
         {{ this.invitation?.language }}
       </span>
     </div>
     <div>
       <span class="fw-bold">
-        {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.EXPIRATION_DATE' | translate}} </span
-      >:
+        {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.EXPIRATION_DATE' | translate}} </span>:
       <span>
         {{ this.invitation?.expiration | date:'d.M.y' }}
       </span>
     </div>
     <div>
       <span class="fw-bold">
-        {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.REDIRECT_URL' | translate}} </span
-      >:
+        {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.REDIRECT_URL' | translate}} </span>:
       <span>
         {{ this.invitation?.redirectUrl ? this.invitation?.redirectUrl : ''}}
       </span>
@@ -93,8 +89,7 @@
         <i class="material-icons align-text-top">redo</i>
         <span
           class="fw-bold"
-          >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.SENT_BY' | translate}}</span
-        >:
+          >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.SENT_BY' | translate}}</span>:
         @if (this.senderIdInVo) {
           <a
             [perunWebAppsMiddleClickRouterLink]="['/organizations', this.invitation.voId.toString(), 'members', this.senderIdInVo.toString()]"
@@ -122,22 +117,21 @@
         <div>
           <span
             class="fw-bold"
-            >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.DATE' | translate}}</span
-          >: {{this.invitation?.createdAt | date:'d.M.y H:mm:ss'}}
+            >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.DATE' | translate}}</span>:
+          {{this.invitation?.createdAt | date:'d.M.y H:mm:ss'}}
         </div>
       </div>
       <div>
         <span
           class="fw-bold"
-          >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.TOKEN' | translate}}</span
-        >: {{this.invitation?.token}}
+          >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.TOKEN' | translate}}</span>:
+        {{this.invitation?.token}}
       </div>
       @if (this.invitation?.applicationId !== null) {
         <div>
           <span
             class="fw-bold"
-            >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.APPLICATION' | translate}}</span
-          >:
+            >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.APPLICATION' | translate}}</span>:
           <a
             [perunWebAppsMiddleClickRouterLink]="['/organizations', this.invitation.voId.toString(), 'groups', this.invitation.groupId.toString(), 'applications', this.invitation.applicationId.toString()]"
             (auxclick)="$event.preventDefault()"
@@ -152,14 +146,14 @@
           <mat-card-title
             ><i class="material-icons red align-text-top">clear</i>
             <span class="fw-bold">
-              {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.REVOKED_BY' | translate}} </span
-            >: {{this.modifierName}}</mat-card-title
+              {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.REVOKED_BY' | translate}} </span>:
+            {{this.modifierName}}</mat-card-title
           >
           <div>
             <span
               class="fw-bold"
-              >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.DATE' | translate}}</span
-            >: {{this.invitation?.modifiedAt | date:'d.M.y H:mm:ss'}}
+              >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.DATE' | translate}}</span>:
+            {{this.invitation?.modifiedAt | date:'d.M.y H:mm:ss'}}
           </div>
         </div>
       }
@@ -170,14 +164,14 @@
           <mat-card-title
             ><i class="material-icons orange align-text-top">info</i>
             <span class="fw-bold">
-              {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.LAST_MODIFIED_BY' | translate}} </span
-            >: {{this.modifierName}}</mat-card-title
+              {{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.LAST_MODIFIED_BY' | translate}} </span>:
+            {{this.modifierName}}</mat-card-title
           >
           <div>
             <span
               class="fw-bold"
-              >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.DATE' | translate}}</span
-            >: {{this.invitation?.modifiedAt | date:'d.M.y H:mm:ss'}}
+              >{{'GROUP_DETAIL.INVITATIONS.INVITATION_DETAIL.DATE' | translate}}</span>:
+            {{this.invitation?.modifiedAt | date:'d.M.y H:mm:ss'}}
           </div>
         </div>
       }

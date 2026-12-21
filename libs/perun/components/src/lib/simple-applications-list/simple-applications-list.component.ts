@@ -111,8 +111,7 @@ export class SimpleApplicationsListComponent implements OnInit, OnChanges {
   @Output() downloadAll = new EventEmitter<{ format: string; length: number }>();
   parsedColumns: string[] = [];
   dataSource:
-    | MatTableDataSource<ApplicationWithStringId>
-    | DynamicDataSource<ApplicationWithStringId>;
+    MatTableDataSource<ApplicationWithStringId> | DynamicDataSource<ApplicationWithStringId>;
   fedColumnsDisplay = [];
 
   // contains all selected applications across all pages

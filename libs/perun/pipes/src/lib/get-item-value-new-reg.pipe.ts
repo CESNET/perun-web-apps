@@ -87,9 +87,9 @@ export class GetItemValueNewRegPipe implements PipeTransform {
     const displayOf = (formId: string): string => {
       const target = targets.find((entry) => entry.value === formId);
       const label = target
-        ? target.labels?.[this.translate.currentLang] ??
+        ? (target.labels?.[this.translate.currentLang] ??
           target.labels?.['en'] ??
-          Object.values(target.labels ?? {})[0]
+          Object.values(target.labels ?? {})[0])
         : undefined;
       const targetObject = embeddedTargets?.[formId];
       const name = label ?? targetObject?.name;

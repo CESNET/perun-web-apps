@@ -63,14 +63,7 @@ import { TableConfigService } from '@perun-web-apps/config/table-config';
 import { AlertComponent } from '@perun-web-apps/ui/alerts';
 
 export type userTableColumn =
-  | 'select'
-  | 'user'
-  | 'id'
-  | 'name'
-  | 'email'
-  | 'logins'
-  | 'organization'
-  | 'consentStatus';
+  'select' | 'user' | 'id' | 'name' | 'email' | 'logins' | 'organization' | 'consentStatus';
 
 @Component({
   imports: [
@@ -190,7 +183,7 @@ export class UsersListComponent implements OnInit, OnChanges {
         return data.serviceUser ? 'service-user' : 'user';
       case 'name':
         if (data) {
-          return data.lastName ? data.lastName : data.firstName ?? parseFullName(data);
+          return data.lastName ? data.lastName : (data.firstName ?? parseFullName(data));
         }
         return '';
       case 'organization':
