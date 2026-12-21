@@ -1,5 +1,5 @@
 declare namespace Cypress {
-  interface Chainable<> {
+  interface Chainable {
     login(envRole: string, baPrincipalName: string): Chainable;
   }
 }
