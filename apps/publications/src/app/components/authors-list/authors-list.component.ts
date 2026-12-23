@@ -144,7 +144,7 @@ export class AuthorsListComponent implements AfterViewInit, OnInit, OnChanges {
       case 'id':
         return data.id.toString();
       case 'name':
-        return data.lastName ? data.lastName : data.firstName ?? '';
+        return data.lastName ? data.lastName : (data.firstName ?? '');
       case 'organization':
         return findAttribute(data.attributes, 'organization');
       case 'email':

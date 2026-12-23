@@ -842,11 +842,11 @@ type ComparablePerson = User & RichMember;
 export function compareFnUser(a: ComparablePerson, b: ComparablePerson): number {
   let first, second;
   if (a.user) {
-    first = a.user.lastName ? a.user.lastName : a.user.firstName ?? '';
-    second = b.user.lastName ? b.user.lastName : b.user.firstName ?? '';
+    first = a.user.lastName ? a.user.lastName : (a.user.firstName ?? '');
+    second = b.user.lastName ? b.user.lastName : (b.user.firstName ?? '');
   } else {
-    first = a.lastName ? a.lastName : a.firstName ?? '';
-    second = b.lastName ? b.lastName : b.firstName ?? '';
+    first = a.lastName ? a.lastName : (a.firstName ?? '');
+    second = b.lastName ? b.lastName : (b.firstName ?? '');
   }
   return first > second ? 1 : first === second ? 0 : -1;
 }

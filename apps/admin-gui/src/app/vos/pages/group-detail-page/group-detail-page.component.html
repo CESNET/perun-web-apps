@@ -61,8 +61,7 @@
               (auxclick)="$event.preventDefault()"
               [routerLink]="['/organizations', vo.id]"
               [queryParams]="route.snapshot.queryParams"
-              >{{vo.name}}</a
-            >, {{'GROUP_DETAIL.DESCRIPTION' | translate}}: {{group.description}}
+              >{{vo.name}}</a>, {{'GROUP_DETAIL.DESCRIPTION' | translate}}: {{group.description}}
             @if (syncEnabled) {
               <span>
                 , {{'GROUP_DETAIL.SYNCHRONIZATION' | translate}}:

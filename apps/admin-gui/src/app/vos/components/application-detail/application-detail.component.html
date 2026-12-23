@@ -55,29 +55,32 @@
       <div>
         <span
           class="fw-bold"
-          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.APPLICATION_FOR_VO' | translate }}</span
-        >: {{ this.application.vo.name }}
+          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.APPLICATION_FOR_VO' | translate }}</span>:
+        {{ this.application.vo.name }}
       </div>
     }
     @if (application.group) {
       <div>
         <span
           class="fw-bold"
-          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.APPLICATION_FOR_GROUP' | translate }}</span
-        >: {{ this.application.group.name }}
+          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.APPLICATION_FOR_GROUP' | translate }}</span>:
+        {{ this.application.group.name }}
         <span
           class="fw-bold"
-          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.APPLICATION_IN_VO' | translate }}</span
-        >: {{ this.application.vo.name }}
+          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.APPLICATION_IN_VO' | translate }}</span>:
+        {{ this.application.vo.name }}
       </div>
     }
     <div>
-      <span class="fw-bold">{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.STATE' | translate }}</span
-      >: <span [outerHTML]="this.application.state | applicationState"></span>
+      <span
+        class="fw-bold"
+        >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.STATE' | translate }}</span>:
+      <span [outerHTML]="this.application.state | applicationState"></span>
     </div>
     <div>
-      <span class="fw-bold">{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.TYPE' | translate }}</span
-      >:
+      <span
+        class="fw-bold"
+        >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.TYPE' | translate }}</span>:
       @if (application.type === 'INITIAL') {
         <span>
           <mat-icon class="align-bottom">arrow_right_alt</mat-icon>
@@ -111,14 +114,14 @@
         <div>
           <span
             class="fw-bold"
-            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.SENDER' | translate }}</span
-          >: {{ invitation.senderName | modifiedName : invitation.createdBy }}
+            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.SENDER' | translate }}</span>:
+          {{ invitation.senderName | modifiedName : invitation.createdBy }}
         </div>
         <div>
           <span
             class="fw-bold"
-            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.DATE' | translate }}</span
-          >: {{ this.application.modifiedAt | date:'d.M.y H:mm:ss' }}
+            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.DATE' | translate }}</span>:
+          {{ this.application.modifiedAt | date:'d.M.y H:mm:ss' }}
         </div>
       </div>
     }
@@ -132,8 +135,8 @@
         <div>
           <span
             class="fw-bold"
-            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.DATE' | translate }}</span
-          >: {{ this.application.modifiedAt | date:'d.M.y H:mm:ss' }}
+            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.DATE' | translate }}</span>:
+          {{ this.application.modifiedAt | date:'d.M.y H:mm:ss' }}
         </div>
       </div>
     }
@@ -147,8 +150,8 @@
         <div>
           <span
             class="fw-bold"
-            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.DATE' | translate }}</span
-          >: {{ this.application.modifiedAt | date:'d.M.y H:mm:ss' }}
+            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.DATE' | translate }}</span>:
+          {{ this.application.modifiedAt | date:'d.M.y H:mm:ss' }}
         </div>
       </div>
     }
@@ -174,26 +177,28 @@
         <div>
           <span
             class="fw-bold"
-            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.MAIL' | translate }}</span
-          >: {{ this.userMail }}
+            >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.MAIL' | translate }}</span>:
+          {{ this.userMail }}
         </div>
       }
       <div>
         <span
           class="fw-bold"
           attr.data-cy="{{this.application.extSourceName | lowercase}}-application-extsource"
-          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.EXT_SRC' | translate }}</span
-        >: {{ this.application.extSourceName }}
-      </div>
-      <div>
-        <span class="fw-bold">{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.LOA' | translate }}</span
-        >: {{ this.application.extSourceLoa }}
+          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.EXT_SRC' | translate }}</span>:
+        {{ this.application.extSourceName }}
       </div>
       <div>
         <span
           class="fw-bold"
-          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.DATE' | translate }}</span
-        >: {{ this.application.createdAt | date:'d.M.y H:mm:ss' }}
+          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.LOA' | translate }}</span>:
+        {{ this.application.extSourceLoa }}
+      </div>
+      <div>
+        <span
+          class="fw-bold"
+          >{{ 'VO_DETAIL.APPLICATION.APPLICATION_DETAIL.DATE' | translate }}</span>:
+        {{ this.application.createdAt | date:'d.M.y H:mm:ss' }}
       </div>
       @if (this.member) {
         @if (this.application.type === 'EXTENSION' && this.application.group) {

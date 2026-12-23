@@ -158,10 +158,10 @@ export class MembersCandidatesListComponent implements OnInit, OnChanges, AfterV
   getDataForColumn(data: MemberCandidate, column: string): string {
     switch (column) {
       case 'status':
-        return data.member ? data.member.status ?? '' : '';
+        return data.member ? (data.member.status ?? '') : '';
       case 'fullName': {
         const user = data.richUser ? data.richUser : data.candidate;
-        return user.lastName ? user.lastName : user.firstName ?? '';
+        return user.lastName ? user.lastName : (user.firstName ?? '');
       }
       case 'voExtSource':
         return data.richUser
@@ -186,7 +186,7 @@ export class MembersCandidatesListComponent implements OnInit, OnChanges, AfterV
   getExportDataForColumn(data: MemberCandidate, column: string): string {
     switch (column) {
       case 'status':
-        return data.member ? data.member.status ?? '' : '';
+        return data.member ? (data.member.status ?? '') : '';
       case 'fullName': {
         const user = data.richUser ? data.richUser : data.candidate;
         return parseFullName(user);

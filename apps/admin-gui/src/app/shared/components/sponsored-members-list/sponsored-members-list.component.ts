@@ -136,7 +136,7 @@ export class SponsoredMembersListComponent implements OnInit, OnChanges {
         if (data.member.user) {
           return data.member.user.lastName
             ? data.member.user.lastName
-            : data.member.user.firstName ?? '';
+            : (data.member.user.firstName ?? '');
         }
         return '';
       case 'sponsors':

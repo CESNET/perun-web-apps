@@ -302,7 +302,7 @@ export class MembersListComponent implements OnInit, OnChanges {
   getSortDataForColumnFun = (data: RichMember, column: string): string => {
     if (column === 'fullName') {
       if (data.user) {
-        return data.user.lastName ? data.user.lastName : data.user.firstName ?? '';
+        return data.user.lastName ? data.user.lastName : (data.user.firstName ?? '');
       }
       return '';
     } else {

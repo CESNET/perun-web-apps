@@ -49,7 +49,7 @@ export function getSortDataColumn(data: Application, column: string): string {
       return data.user
         ? data.user.lastName
           ? data.user.lastName
-          : data.user.firstName ?? ''
+          : (data.user.firstName ?? '')
         : data.createdBy.slice(data.createdBy.lastIndexOf('=') + 1, data.createdBy.length);
     case 'group':
       return data.group ? data.group.name : '';
@@ -79,7 +79,7 @@ export function getSortDataColumnNewReg(data: ApplicationWithStringId, column: s
       return data.user
         ? data.user.lastName
           ? data.user.lastName
-          : data.user.firstName ?? ''
+          : (data.user.firstName ?? '')
         : data.createdBy.slice(data.createdBy.lastIndexOf('=') + 1, data.createdBy.length);
     case 'group':
       return data.group ? data.group.name : '';
