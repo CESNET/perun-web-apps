@@ -117,7 +117,7 @@
     "prettier": "3.10.3",
     "semantic-release": "23.0.2",
     "ts-jest": "29.1.2",
-    "typescript": "5.8.3",
+    "typescript": "5.9.3",
     "wait-on": "7.2.0"
   },
   "config": {
